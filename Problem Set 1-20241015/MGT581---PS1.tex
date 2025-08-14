@@ -1,0 +1,1240 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={MGT581 - PS1},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{MGT581 - PS1}
+\author{}
+\date{\vspace{-2.5em}2024-09-29}
+
+\begin{document}
+\maketitle
+
+\section{Exercise 1}\label{exercise-1}
+
+In this exercise, you will work with Birthweight Smoking, which contains
+data for a random sample of babies born in Pennsylvania in 1989. The
+data include the baby's birth weight together with various
+characteristics of the mother, including whether she smoked during the
+pregnancy\footnote{A detailed description is given in Birthweight
+  Smoking Description, which is available on Moodle.}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Load the data here:}
+\NormalTok{birthweight\_smoking }\OtherTok{\textless{}{-}} \FunctionTok{as.data.table}\NormalTok{(}\FunctionTok{read\_xlsx}\NormalTok{(}\StringTok{"birthweight\_smoking.xlsx"}\NormalTok{))}
+\FunctionTok{summary}\NormalTok{(birthweight\_smoking)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##     nprevist        alcohol           tripre1         tripre2     
+##  Min.   : 0.00   Min.   :0.00000   Min.   :0.000   Min.   :0.000  
+##  1st Qu.: 9.00   1st Qu.:0.00000   1st Qu.:1.000   1st Qu.:0.000  
+##  Median :12.00   Median :0.00000   Median :1.000   Median :0.000  
+##  Mean   :10.99   Mean   :0.01933   Mean   :0.804   Mean   :0.153  
+##  3rd Qu.:13.00   3rd Qu.:0.00000   3rd Qu.:1.000   3rd Qu.:0.000  
+##  Max.   :35.00   Max.   :1.00000   Max.   :1.000   Max.   :1.000  
+##     tripre3         tripre0      birthweight       smoker        unmarried     
+##  Min.   :0.000   Min.   :0.00   Min.   : 425   Min.   :0.000   Min.   :0.0000  
+##  1st Qu.:0.000   1st Qu.:0.00   1st Qu.:3062   1st Qu.:0.000   1st Qu.:0.0000  
+##  Median :0.000   Median :0.00   Median :3420   Median :0.000   Median :0.0000  
+##  Mean   :0.033   Mean   :0.01   Mean   :3383   Mean   :0.194   Mean   :0.2267  
+##  3rd Qu.:0.000   3rd Qu.:0.00   3rd Qu.:3750   3rd Qu.:0.000   3rd Qu.:0.0000  
+##  Max.   :1.000   Max.   :1.00   Max.   :5755   Max.   :1.000   Max.   :1.0000  
+##       educ            age            drinks        
+##  Min.   : 0.00   Min.   :14.00   Min.   : 0.00000  
+##  1st Qu.:12.00   1st Qu.:23.00   1st Qu.: 0.00000  
+##  Median :12.00   Median :27.00   Median : 0.00000  
+##  Mean   :12.91   Mean   :26.89   Mean   : 0.05833  
+##  3rd Qu.:14.00   3rd Qu.:31.00   3rd Qu.: 0.00000  
+##  Max.   :17.00   Max.   :44.00   Max.   :21.00000
+\end{verbatim}
+
+\subsection{Question 1}\label{question-1}
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\tightlist
+\item
+  What is the average value of Birthweight for all mothers?
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{mean\_b }\OtherTok{\textless{}{-}}\NormalTok{ birthweight\_smoking[, }\FunctionTok{mean}\NormalTok{(birthweight)]}
+\FunctionTok{c}\NormalTok{(}\StringTok{"Average birth weight for all mothers:"} \OtherTok{=}\NormalTok{ mean\_b)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Average birth weight for all mothers: 
+##                              3382.934
+\end{verbatim}
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  For mothers who smoke?
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{mean\_b\_smoker }\OtherTok{\textless{}{-}}\NormalTok{ birthweight\_smoking[smoker }\SpecialCharTok{==}\DecValTok{1}\NormalTok{ , }\FunctionTok{mean}\NormalTok{(birthweight)]}
+\FunctionTok{c}\NormalTok{(}\StringTok{"Average birth weight for smoking mothers:"} \OtherTok{=}\NormalTok{ mean\_b\_smoker)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Average birth weight for smoking mothers: 
+##                                  3178.832
+\end{verbatim}
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  For mothers who do not smoke?
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{mean\_b\_nosmoker }\OtherTok{\textless{}{-}}\NormalTok{ birthweight\_smoking[smoker }\SpecialCharTok{==}\DecValTok{0}\NormalTok{ , }\FunctionTok{mean}\NormalTok{(birthweight)]}
+\FunctionTok{c}\NormalTok{(}\StringTok{"Average birth weight for nonsmoking mothers:"} \OtherTok{=}\NormalTok{ mean\_b\_nosmoker)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Average birth weight for nonsmoking mothers: 
+##                                      3432.06
+\end{verbatim}
+
+\subsection{Question 2}\label{question-2}
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\tightlist
+\item
+  Use the data in the sample to estimate the difference in average birth
+  weight for smoking and nonsmoking mothers.
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{mean\_diff\_smoker }\OtherTok{\textless{}{-}}\NormalTok{  mean\_b\_smoker }\SpecialCharTok{{-}}\NormalTok{ mean\_b\_nosmoker}
+\FunctionTok{c}\NormalTok{(}\StringTok{"Difference in average birth weight for smoking and nonsmoking mothers:"} \OtherTok{=}\NormalTok{ mean\_diff\_smoker)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Difference in average birth weight for smoking and nonsmoking mothers: 
+##                                                              -253.2284
+\end{verbatim}
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  What is the standard error for the estimated difference in (a)?
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{n\_smoker }\OtherTok{\textless{}{-}}\NormalTok{ birthweight\_smoking[smoker }\SpecialCharTok{==} \DecValTok{1}\NormalTok{, .N]}
+\NormalTok{n\_nosmoker }\OtherTok{\textless{}{-}}\NormalTok{ birthweight\_smoking[smoker }\SpecialCharTok{==} \DecValTok{0}\NormalTok{, .N]}
+
+\NormalTok{sd\_smoker }\OtherTok{\textless{}{-}}\NormalTok{ birthweight\_smoking[smoker }\SpecialCharTok{==} \DecValTok{1}\NormalTok{, }\FunctionTok{sd}\NormalTok{(birthweight)]}
+\NormalTok{sd\_nosmoker }\OtherTok{\textless{}{-}}\NormalTok{ birthweight\_smoking[smoker }\SpecialCharTok{==} \DecValTok{0}\NormalTok{, }\FunctionTok{sd}\NormalTok{(birthweight)]}
+
+\NormalTok{se\_diff }\OtherTok{\textless{}{-}} \FunctionTok{sqrt}\NormalTok{((sd\_smoker}\SpecialCharTok{\^{}}\DecValTok{2} \SpecialCharTok{/}\NormalTok{ n\_smoker) }\SpecialCharTok{+}\NormalTok{ (sd\_nosmoker}\SpecialCharTok{\^{}}\DecValTok{2} \SpecialCharTok{/}\NormalTok{ n\_nosmoker))}
+
+\FunctionTok{c}\NormalTok{(}\StringTok{"Standard error for the difference in mean"} \OtherTok{=}\NormalTok{ se\_diff)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Standard error for the difference in mean 
+##                                  26.82106
+\end{verbatim}
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  Construct a 95\% confidence interval for the difference in the average
+  birth weight for smoking and nonsmoking mothers
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{t\_value }\OtherTok{\textless{}{-}} \FunctionTok{qt}\NormalTok{(}\FloatTok{0.975}\NormalTok{, n\_smoker }\SpecialCharTok{+}\NormalTok{ n\_nosmoker }\SpecialCharTok{{-}} \DecValTok{1}\NormalTok{)}
+\NormalTok{lower\_bound }\OtherTok{\textless{}{-}}\NormalTok{ mean\_diff\_smoker }\SpecialCharTok{{-}}\NormalTok{ (t\_value }\SpecialCharTok{*}\NormalTok{ se\_diff)}
+\NormalTok{upper\_bound }\OtherTok{\textless{}{-}}\NormalTok{ mean\_diff\_smoker }\SpecialCharTok{+}\NormalTok{ (t\_value }\SpecialCharTok{*}\NormalTok{ se\_diff)}
+\FunctionTok{print}\NormalTok{(}\FunctionTok{paste}\NormalTok{(}\StringTok{"95\% Confidence Interval: ["}\NormalTok{, lower\_bound, }\StringTok{","}\NormalTok{, }\FunctionTok{round}\NormalTok{(upper\_bound, }\DecValTok{2}\NormalTok{), }\StringTok{"]"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "95% Confidence Interval: [ -305.817893025016 , -200.64 ]"
+\end{verbatim}
+
+\subsection{Question 3}\label{question-3}
+
+Run a regression of Birthweight on the binary variable Smoker
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\tightlist
+\item
+  Explain how the estimated slope and intercept are related to your
+  answers in parts (1) and (2).
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{model\_1 }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(birthweight }\SpecialCharTok{\textasciitilde{}}\NormalTok{ smoker, }\AttributeTok{data =}\NormalTok{ birthweight\_smoking)}
+\FunctionTok{summary}\NormalTok{(model\_1)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = birthweight ~ smoker, data = birthweight_smoking)
+## 
+## Residuals:
+##      Min       1Q   Median       3Q      Max 
+## -3007.06  -313.06    26.94   366.94  2322.94 
+## 
+## Coefficients:
+##             Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)  3432.06      11.87 289.115   <2e-16 ***
+## smoker       -253.23      26.95  -9.396   <2e-16 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 583.7 on 2998 degrees of freedom
+## Multiple R-squared:  0.0286, Adjusted R-squared:  0.02828 
+## F-statistic: 88.28 on 1 and 2998 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{coef}\NormalTok{(model\_1)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## (Intercept)      smoker 
+##   3432.0600   -253.2284
+\end{verbatim}
+
+\textbf{Solution:} We get an intercept = 3432.06 .This means that when
+smoker = 0, the average birth weight is 3432.06g . This matches our
+result for the average birth weight for nonsmoking mothers that we got
+in 1-c): it is a very good approximation. We get a slope = -253.23 .
+This means that when smoker increases to 1 (dummy variable), the average
+birth weight decreases by -253.23g . This matches our result of the
+difference in average birth weight for smoking and nonsmoking mothers
+that we got in 2-a): it is a very good approximation.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Explain how the SE(\(\hat{\beta}\)) is related to your answer in 2(b).
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{standard\_error\_smoker }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(model\_1)}\SpecialCharTok{$}\NormalTok{coefficients[}\StringTok{"smoker"}\NormalTok{, }\StringTok{"Std. Error"}\NormalTok{]}
+\FunctionTok{c}\NormalTok{(}\StringTok{"Standard error for beta:"} \OtherTok{=}\NormalTok{ standard\_error\_smoker)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Standard error for beta: 
+##                 26.95149
+\end{verbatim}
+
+\textbf{Solution:}Solution: In 3-a), we have shown that the estimated
+parameter \(\hat{\beta}\) from the regression model represents the
+difference in average birth weight between smoking and nonsmoking
+mothers, which corresponds to the value we calculated in 2-a). In 2-b),
+we found that the standard error for the difference in means is
+26.82106. The discrepancy between the two values can be attributed to
+the nature of the linear model, which provides an approximation of the
+underlying relationship, rather than calculating the mean differences
+directly from the raw data.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  Construct a 95\% confidence interval for the effect of smoking on
+  birth weight.
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{confint\_smoker }\OtherTok{\textless{}{-}} \FunctionTok{confint}\NormalTok{(model\_1, }\StringTok{"smoker"}\NormalTok{, }\AttributeTok{level =} \FloatTok{0.95}\NormalTok{)}
+\NormalTok{confint\_smoker}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##            2.5 %    97.5 %
+## smoker -306.0736 -200.3831
+\end{verbatim}
+
+\subsection{Question 4}\label{question-4}
+
+Regress Birthweight on Smoker, Alcohol, and Nprevist
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\tightlist
+\item
+  Explain why the exclusion of Alcohol and Nprevist could lead to
+  omitted variable bias in the regression estimated in part 3.
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{model\_2 }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(birthweight }\SpecialCharTok{\textasciitilde{}}\NormalTok{ smoker }\SpecialCharTok{+}\NormalTok{ nprevist }\SpecialCharTok{+}\NormalTok{ alcohol, }\AttributeTok{data =}\NormalTok{ birthweight\_smoking)}
+\FunctionTok{summary}\NormalTok{(model\_2)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = birthweight ~ smoker + nprevist + alcohol, data = birthweight_smoking)
+## 
+## Residuals:
+##      Min       1Q   Median       3Q      Max 
+## -2733.53  -307.57    21.42   358.09  2192.70 
+## 
+## Coefficients:
+##             Estimate Std. Error t value Pr(>|t|)    
+## (Intercept) 3051.249     34.016  89.701  < 2e-16 ***
+## smoker      -217.580     26.680  -8.155 5.07e-16 ***
+## nprevist      34.070      2.855  11.933  < 2e-16 ***
+## alcohol      -30.491     76.234  -0.400    0.689    
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 570.5 on 2996 degrees of freedom
+## Multiple R-squared:  0.07285,    Adjusted R-squared:  0.07192 
+## F-statistic: 78.47 on 3 and 2996 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\textbf{Solution:}Omitted variable bias happens when a model overlooks
+one or more important variables that affect both the dependent variable
+and some independent variables. This can lead to biased and unreliable
+estimates of the coefficients for the included variables. For example,
+if mothers who smoke are more likely to consume alcohol during
+pregnancy, and we know that alcohol has a negative effect on birth
+weight, not including alcohol in the model ignores its impact.
+Consequently, the coefficient for smoking could capture not just the
+direct effects of smoking but also the indirect effects of alcohol
+consumption. On the other hand, if the number of prenatal visits
+(Nprevist) is positively related to birth weight and smokers typically
+have fewer visits, excluding this variable may cause an overestimation
+of smoking's effect on birth weight. This is because the model would not
+account for the potential benefits of prenatal care.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  Is the estimated effect of smoking on birth weight substantially
+  different from the regression that excludes Alcohol and Nprevist? Does
+  the regression in in part 3 seem to suffer from omitted variable bias?
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{smoker\_coef2 }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(model\_2)}\SpecialCharTok{$}\NormalTok{coefficients[}\StringTok{"smoker"}\NormalTok{, }\StringTok{"Estimate"}\NormalTok{]}
+\FunctionTok{c}\NormalTok{(}\StringTok{"Estimated effect of smoking on birth weight (model\_2):"} \OtherTok{=}\NormalTok{ smoker\_coef2,}
+  \StringTok{"Difference between the two estimates:"} \OtherTok{=}\NormalTok{ smoker\_coef2 }\SpecialCharTok{{-}} \FunctionTok{summary}\NormalTok{(model\_1)}\SpecialCharTok{$}\NormalTok{coefficients[}\StringTok{"smoker"}\NormalTok{, }\StringTok{"Estimate"}\NormalTok{])}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Estimated effect of smoking on birth weight (model_2): 
+##                                             -217.58007 
+##                  Difference between the two estimates: 
+##                                               35.64828
+\end{verbatim}
+
+\textbf{Solution:}The estimated effect of smoking on birth weight is
+-217.58 when we include the effects of Alcohol and Nprevist. This is
+very different from the result we got when we excluded them (-253.23).
+Thus, the inclusion of Alcohol and Nprevist led to a significant change
+in the coefficient for smoking (the estimated negative impact of smoking
+was reduced by about 35.42g), it suggests that the initial regression
+model likely suffered from omitted variable bias.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  Jane smoked during her pregnancy, did not drink alcohol, and had 8
+  prenatal care visits. Use the regression to predict the birth weight
+  of Jane's child.
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{Jane\_data }\OtherTok{\textless{}{-}} \FunctionTok{data.table}\NormalTok{(}\AttributeTok{alcohol =} \DecValTok{0}\NormalTok{, }\AttributeTok{smoker =} \DecValTok{1}\NormalTok{, }\AttributeTok{nprevist =} \DecValTok{8}\NormalTok{)}
+\FunctionTok{predict}\NormalTok{(model\_2, }\AttributeTok{newdata =}\NormalTok{ Jane\_data)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##        1 
+## 3106.228
+\end{verbatim}
+
+\textbf{Solution:}Using the regression in 4-a), we predict that Jane's
+child will weigh 3106,23g .
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  Compute \(R^2\) and \(\bar{R^2}\) (adjusted \(R^2\)). Why are they so
+  similar?
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{r2\_model2 }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(model\_2)}\SpecialCharTok{$}\NormalTok{r.squared}
+\NormalTok{adj\_r2\_model2 }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(model\_2)}\SpecialCharTok{$}\NormalTok{adj.r.squared}
+\FunctionTok{c}\NormalTok{(}\StringTok{"R2:"} \OtherTok{=}\NormalTok{ r2\_model2,}
+  \StringTok{"Adjusted R2:"} \OtherTok{=}\NormalTok{ adj\_r2\_model2)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##          R2: Adjusted R2: 
+##   0.07285030   0.07192191
+\end{verbatim}
+
+\textbf{Solution:}\(R^2\) increases or stays the same when additional
+regressors are added to the model, even if they are not significant.
+\(\bar{R^2}\) adjusts \(R^2\) based on the number of regressors in the
+model relative to the number of observations. If adding a regressor does
+not improve the model significantly, \(\bar{R^2}\) can decrease. In our
+case, the values of \(R^2\) and \(\bar{R^2}\) are very close. This
+indicates that the additional regressors (Alcohol and Nprevist) have a
+meaningful relationship with the dependent variable and we are not in a
+case of ``overfitting''. In addition, N is large enough to support the
+inclusion of these variables.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  How should you interpret the coefficient on Nprevist? Does the
+  coefficient measure a causal effect of prenatal visits on birth
+  weight? If not, what does it measure?
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{nprevist\_coef2 }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(model\_2)}\SpecialCharTok{$}\NormalTok{coefficients[}\StringTok{"nprevist"}\NormalTok{, }\StringTok{"Estimate"}\NormalTok{]}
+\FunctionTok{c}\NormalTok{(}\StringTok{"Estimated effect of Nprevist on birth weight (model\_2):"} \OtherTok{=}\NormalTok{ nprevist\_coef2)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Estimated effect of Nprevist on birth weight (model_2): 
+##                                                34.06991
+\end{verbatim}
+
+\textbf{Solution:} The coefficient on Nprevist shows the average change
+in birth weight (34.07g) associated with an increase of one prenatal
+visit, holding all other variables in the model constant. A positive
+coefficient means that more prenatal visits are associated with higher
+birth weights, after adjusting for other variables. However, this
+coefficient does not inherently reflect a causal relationship between
+prenatal visits and birth weight; rather, it signifies a correlation
+between the two. The relationship could be influenced by other factors
+that are not included in the model like overall health, access to
+healthcare, \ldots{}
+
+\subsection{Question 5}\label{question-5}
+
+An alternative way to control for prenatal visits is to use the binary
+variables Tripre0 through Tripre3. Regress Birthweight on Smoker,
+Alcohol, Tripre0, Tripre2, and Tripre3.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\tightlist
+\item
+  Why is Tripre1 excluded from the regression? What would happen if you
+  included it in the regression?
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{model\_3 }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(birthweight }\SpecialCharTok{\textasciitilde{}}\NormalTok{ smoker }\SpecialCharTok{+}\NormalTok{ alcohol }\SpecialCharTok{+}\NormalTok{ tripre0 }\SpecialCharTok{+}\NormalTok{ tripre2 }\SpecialCharTok{+}\NormalTok{ tripre3, }\AttributeTok{data =}\NormalTok{ birthweight\_smoking)}
+\FunctionTok{summary}\NormalTok{(model\_3)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = birthweight ~ smoker + alcohol + tripre0 + tripre2 + 
+##     tripre3, data = birthweight_smoking)
+## 
+## Residuals:
+##      Min       1Q   Median       3Q      Max 
+## -3029.55  -307.55    31.35   372.45  2401.29 
+## 
+## Coefficients:
+##             Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)  3454.55      12.65 273.077  < 2e-16 ***
+## smoker       -228.85      27.16  -8.424  < 2e-16 ***
+## alcohol       -15.10      77.54  -0.195 0.845613    
+## tripre0      -697.97     106.88  -6.531 7.66e-11 ***
+## tripre2      -100.84      29.62  -3.404 0.000672 ***
+## tripre3      -136.96      59.58  -2.299 0.021595 *  
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 578.7 on 2994 degrees of freedom
+## Multiple R-squared:  0.04647,    Adjusted R-squared:  0.04487 
+## F-statistic: 29.18 on 5 and 2994 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\textbf{Solution:}Tripre1 is excluded from the regression to avoid the
+dummy variable trap, which occurs when you include all categories of a
+categorical variable in a regression model. Including Tripre1 in the
+regression would mean that the model cannot distinguish between the
+effects of the different variables (Tripre0, Tripre1, Tripre2, and
+Tripre3) since the inclusion of all categories would allow one category
+to be perfectly predicted by the others.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  The estimated coefficient on Tripre0 is large and negative. What does
+  this coefficient measure? Interpret its value.
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tripre0\_coef3 }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(model\_3)}\SpecialCharTok{$}\NormalTok{coefficients[}\StringTok{"tripre0"}\NormalTok{, }\StringTok{"Estimate"}\NormalTok{]}
+\FunctionTok{c}\NormalTok{(}\StringTok{"Estimated effect of tripre0 on birth weight (model\_3):"} \OtherTok{=}\NormalTok{ tripre0\_coef3)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Estimated effect of tripre0 on birth weight (model_3): 
+##                                              -697.9687
+\end{verbatim}
+
+\textbf{Solution:}This coefficient measures the decrease in birth weight
+if there were no prenatal visit (Tripre0) compared to the baseline
+(Tripre1), while holding all other variables in the model constant. This
+means that babies born to mothers who did not receive any prenatal care
+visits during pregnancy (Tripre0) weigh, on average, 697.97g less than
+those born to mothers who had at least one prenatal visit in the first
+trimester (Tripre1).
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  Interpret the value of the estimated coefficients on Tripre2 and
+  Tripre3.
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tripre2\_coef3 }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(model\_3)}\SpecialCharTok{$}\NormalTok{coefficients[}\StringTok{"tripre2"}\NormalTok{, }\StringTok{"Estimate"}\NormalTok{]}
+\NormalTok{tripre3\_coef3 }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(model\_3)}\SpecialCharTok{$}\NormalTok{coefficients[}\StringTok{"tripre3"}\NormalTok{, }\StringTok{"Estimate"}\NormalTok{]}
+\FunctionTok{c}\NormalTok{(}\StringTok{"Estimated effect of tripre2 on birth weight (model\_3):"} \OtherTok{=}\NormalTok{ tripre2\_coef3,}
+  \StringTok{"Estimated effect of tripre3 on birth weight (model\_3):"} \OtherTok{=}\NormalTok{ tripre3\_coef3)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Estimated effect of tripre2 on birth weight (model_3): 
+##                                              -100.8373 
+## Estimated effect of tripre3 on birth weight (model_3): 
+##                                              -136.9553
+\end{verbatim}
+
+\textbf{Solution:}The Tripre2 coefficient measures the decrease in birth
+weight if the first prenatal visit was in the second trimester (Tripre2)
+compared to the baseline (Tripre1), while holding all other variables in
+the model constant. This means that babies born to mothers whose first
+prenatal visit was in the second trimester (Tripre2) weigh, on average,
+100.84g less than those born to mothers who had at least one prenatal
+visit in the first trimester (Tripre1). The Tripre3 coefficient measures
+the decrease in birth weight if the first prenatal visit was in the
+third trimester (Tripre3) compared to the baseline (Tripre1), while
+holding all other variables in the model constant. This means that
+babies born to mothers whose first prenatal visit was in the third
+trimester (Tripre3) weigh, on average, 136.96g less than those born to
+mothers who had at least one prenatal visit in the first trimester
+(Tripre1).
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  Does the regression in part 5 explain a larger fraction of the
+  variance in birth weight than the regression in part 3?
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{r2\_model1 }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(model\_1)}\SpecialCharTok{$}\NormalTok{r.squared}
+\NormalTok{r2\_model3 }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(model\_3)}\SpecialCharTok{$}\NormalTok{r.squared}
+
+\NormalTok{adj\_r2\_model1 }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(model\_1)}\SpecialCharTok{$}\NormalTok{adj.r.squared}
+\NormalTok{adj\_r2\_model3 }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(model\_3)}\SpecialCharTok{$}\NormalTok{adj.r.squared}
+
+\FunctionTok{c}\NormalTok{(}\StringTok{"R2 in part 3:"} \OtherTok{=}\NormalTok{ r2\_model1,}
+  \StringTok{"R2 in part 5:"} \OtherTok{=}\NormalTok{ r2\_model3,}
+  \StringTok{"Adjusted R2 in part 3:"} \OtherTok{=}\NormalTok{ adj\_r2\_model1,}
+  \StringTok{"Adjusted R2 in part 5:"} \OtherTok{=}\NormalTok{ adj\_r2\_model3)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##          R2 in part 3:          R2 in part 5: Adjusted R2 in part 3: 
+##             0.02860381             0.04646568             0.02827979 
+## Adjusted R2 in part 5: 
+##             0.04487327
+\end{verbatim}
+
+\textbf{Solution:}\(R^2\) and \(\bar{R^2}\) values are higher in the
+model of part 5 compared to the model of part 3. This indicates that the
+additional control variables in the model of part 5 explain more of the
+variance in the dependent variable (birth weight) than the smoking
+variable alone. \(\bar{R^2}\) is close to the \(R^2\)in the model of
+part 5, indicating that the additional variables are likely relevant and
+not ``overfitting'' the model. In addition, N is large enough to support
+the inclusion of these variables.
+
+\section{Exercise 2}\label{exercise-2}
+
+In this exercise, you will work with CPS2015, which contains data for
+full-time, full-year workers, ages 25--34, with a high school diploma or
+B.A./B.S. as their highest degree. The data include various worker
+characteristics, including age, gender, and education. \footnote{A
+  detailed description is given in CPS2015 Description, available on
+  Moodle.}
+
+\subsection{Question 1}\label{question-1-1}
+
+Run two regressions of average hourly earnings (AHE) on age (Age), sex
+(Female), and education (Bachelor). In the first regression, consider
+age as a categorical variable and use Age 25 as the reference year. In
+the second regression, consider age as a continuous variable.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\tightlist
+\item
+  If Age increases from 25 to 26, how are earnings expected to change?
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Read the data}
+\NormalTok{cps2015}\OtherTok{\textless{}{-}} \FunctionTok{as.data.table}\NormalTok{(}\FunctionTok{read\_xlsx}\NormalTok{(}\StringTok{"CPS2015.xlsx"}\NormalTok{))}
+\FunctionTok{summary}\NormalTok{(cps2015)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##       year           ahe             bachelor          female      
+##  Min.   :2015   Min.   :  2.041   Min.   :0.0000   Min.   :0.0000  
+##  1st Qu.:2015   1st Qu.: 12.981   1st Qu.:0.0000   1st Qu.:0.0000  
+##  Median :2015   Median : 18.315   Median :1.0000   Median :0.0000  
+##  Mean   :2015   Mean   : 21.237   Mean   :0.5259   Mean   :0.4169  
+##  3rd Qu.:2015   3rd Qu.: 26.442   3rd Qu.:1.0000   3rd Qu.:1.0000  
+##  Max.   :2015   Max.   :105.769   Max.   :1.0000   Max.   :1.0000  
+##       age       
+##  Min.   :25.00  
+##  1st Qu.:27.00  
+##  Median :30.00  
+##  Mean   :29.63  
+##  3rd Qu.:32.00  
+##  Max.   :34.00
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Transform age into a categorical variable}
+\NormalTok{cps2015[, age\_factor }\SpecialCharTok{:=} \FunctionTok{factor}\NormalTok{(age, }\AttributeTok{levels =} \DecValTok{25}\SpecialCharTok{:}\DecValTok{34}\NormalTok{)]}
+
+\FunctionTok{summary}\NormalTok{(cps2015)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##       year           ahe             bachelor          female      
+##  Min.   :2015   Min.   :  2.041   Min.   :0.0000   Min.   :0.0000  
+##  1st Qu.:2015   1st Qu.: 12.981   1st Qu.:0.0000   1st Qu.:0.0000  
+##  Median :2015   Median : 18.315   Median :1.0000   Median :0.0000  
+##  Mean   :2015   Mean   : 21.237   Mean   :0.5259   Mean   :0.4169  
+##  3rd Qu.:2015   3rd Qu.: 26.442   3rd Qu.:1.0000   3rd Qu.:1.0000  
+##  Max.   :2015   Max.   :105.769   Max.   :1.0000   Max.   :1.0000  
+##                                                                    
+##       age          age_factor  
+##  Min.   :25.00   34     : 774  
+##  1st Qu.:27.00   30     : 743  
+##  Median :30.00   32     : 741  
+##  Mean   :29.63   33     : 737  
+##  3rd Qu.:32.00   29     : 736  
+##  Max.   :34.00   31     : 699  
+##                  (Other):2668
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Regression 1 with age a categorical variable}
+\NormalTok{model\_E2\_1 }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(ahe }\SpecialCharTok{\textasciitilde{}}\NormalTok{ age\_factor }\SpecialCharTok{+}\NormalTok{ female }\SpecialCharTok{+}\NormalTok{ bachelor, }\AttributeTok{data =}\NormalTok{ cps2015)}
+\FunctionTok{summary}\NormalTok{(model\_E2\_1)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = ahe ~ age_factor + female + bachelor, data = cps2015)
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -27.551  -6.666  -1.890   4.345  83.979 
+## 
+## Coefficients:
+##              Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)   14.8529     0.4520  32.857  < 2e-16 ***
+## age_factor26   1.1901     0.5921   2.010 0.044485 *  
+## age_factor27   1.4649     0.6022   2.433 0.015017 *  
+## age_factor28   2.1671     0.5971   3.629 0.000286 ***
+## age_factor29   2.7620     0.5823   4.743 2.14e-06 ***
+## age_factor30   3.5419     0.5810   6.096 1.15e-09 ***
+## age_factor31   3.5048     0.5898   5.943 2.94e-09 ***
+## age_factor32   4.2393     0.5815   7.290 3.43e-13 ***
+## age_factor33   4.8250     0.5821   8.290  < 2e-16 ***
+## age_factor34   4.8857     0.5756   8.488  < 2e-16 ***
+## female        -4.1426     0.2660 -15.571  < 2e-16 ***
+## bachelor       9.8536     0.2628  37.491  < 2e-16 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 10.92 on 7086 degrees of freedom
+## Multiple R-squared:  0.1901, Adjusted R-squared:  0.1888 
+## F-statistic: 151.2 on 11 and 7086 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Regression 2 with age a continuous variable}
+\NormalTok{model\_E2\_2 }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(ahe }\SpecialCharTok{\textasciitilde{}}\NormalTok{ age }\SpecialCharTok{+}\NormalTok{ female }\SpecialCharTok{+}\NormalTok{ bachelor, }\AttributeTok{data =}\NormalTok{ cps2015)}
+\FunctionTok{summary}\NormalTok{(model\_E2\_2)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = ahe ~ age + female + bachelor, data = cps2015)
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -27.913  -6.647  -1.865   4.252  83.908 
+## 
+## Coefficients:
+##             Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)  2.04481    1.35465   1.509    0.131    
+## age          0.53128    0.04507  11.788   <2e-16 ***
+## female      -4.14354    0.26590 -15.583   <2e-16 ***
+## bachelor     9.84564    0.26242  37.519   <2e-16 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 10.92 on 7094 degrees of freedom
+## Multiple R-squared:  0.1896, Adjusted R-squared:  0.1893 
+## F-statistic: 553.4 on 3 and 7094 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\textbf{Solution:}In the first regression (age = categorical variable),
+the age\_factor26 coefficient measures the increase in average hourly
+earnings (AHE) if the individual is 26 years old vs if he was 25 years
+old, while holding all other variables in the model constant. This means
+that individuals who are 26 earn, on average, 1.19 dollars more than
+those who are 25. In the second regression (age = continuous variable),
+the coefficient on age shows the average change in AHE (0.53 dollars)
+associated with an increase of one in the individual's age, holding all
+other variables in the model constant. This means that individuals who
+are 26 earn, on average, 0.53 dollars more than those who are 25. The
+difference between the two models arises because the first model allows
+for non-linear relationships between age and earnings by treating age as
+categorical, while the second model assumes a linear relationship
+between age and earnings.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  If Age increases from 33 to 34, how are earnings expected to change?
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{age\_factor33\_coefE2\_1 }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(model\_E2\_1)}\SpecialCharTok{$}\NormalTok{coefficients[}\StringTok{"age\_factor33"}\NormalTok{, }\StringTok{"Estimate"}\NormalTok{]}
+\NormalTok{age\_factor34\_coefE2\_1 }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(model\_E2\_1)}\SpecialCharTok{$}\NormalTok{coefficients[}\StringTok{"age\_factor34"}\NormalTok{, }\StringTok{"Estimate"}\NormalTok{]}
+\NormalTok{age\_coefE2\_2 }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(model\_E2\_2)}\SpecialCharTok{$}\NormalTok{coefficients[}\StringTok{"age"}\NormalTok{, }\StringTok{"Estimate"}\NormalTok{]}
+\FunctionTok{c}\NormalTok{(}\StringTok{"Estimated change in earnings for an in increase in age from 33 to 34 (model 1):"} \OtherTok{=}
+\NormalTok{    age\_factor34\_coefE2\_1 }\SpecialCharTok{{-}}\NormalTok{ age\_factor33\_coefE2\_1,}
+  \StringTok{"Estimated change in earnings for an in increase in age from 33 to 34 (model 2):"} \OtherTok{=}\NormalTok{ age\_coefE2\_2)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Estimated change in earnings for an in increase in age from 33 to 34 (model 1): 
+##                                                                      0.06077159 
+## Estimated change in earnings for an in increase in age from 33 to 34 (model 2): 
+##                                                                      0.53127524
+\end{verbatim}
+
+\textbf{Solution:}In the first regression where age is treated as
+categorical, the coefficients for age\_factor33 and age\_factor34
+provide the difference in earnings compared to age 25 for ages 33 and 34
+respectively, holding all other variables constant. Hence, using the
+difference between these two terms, we find that the estimated earnings
+change for an in increase in age from 33 to 34 is 0.061 dollars. In the
+second regression where age is treated as continuous, the coefficient on
+age shows the average change in AHE (0.53 dollars) associated with an
+increase of one in the individual's age, holding all other variables in
+the model constant. This means that individuals who are 34 earn, on
+average, 0.53 dollars more than those who are 33.
+
+\subsection{Question 2}\label{question-2-1}
+
+Run two regressions similar to the previous part, while dependent
+variable is ln(AHE), and the independent variables are, on Age, Female,
+and Bachelor.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\tightlist
+\item
+  If Age increases from 25 to 26, how are earnings expected to change?
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{model\_E2\_3 }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(}\FunctionTok{log}\NormalTok{(ahe) }\SpecialCharTok{\textasciitilde{}}\NormalTok{ age\_factor }\SpecialCharTok{+}\NormalTok{ female }\SpecialCharTok{+}\NormalTok{ bachelor, }\AttributeTok{data =}\NormalTok{ cps2015)}
+\FunctionTok{summary}\NormalTok{(model\_E2\_3)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = log(ahe) ~ age_factor + female + bachelor, data = cps2015)
+## 
+## Residuals:
+##      Min       1Q   Median       3Q      Max 
+## -2.58036 -0.28601  0.00877  0.30305  2.07307 
+## 
+## Coefficients:
+##              Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)   2.60340    0.01976 131.719  < 2e-16 ***
+## age_factor26  0.05991    0.02589   2.314   0.0207 *  
+## age_factor27  0.06682    0.02633   2.538   0.0112 *  
+## age_factor28  0.10687    0.02611   4.093 4.30e-05 ***
+## age_factor29  0.14856    0.02546   5.835 5.62e-09 ***
+## age_factor30  0.16912    0.02540   6.657 3.00e-11 ***
+## age_factor31  0.17992    0.02579   6.977 3.28e-12 ***
+## age_factor32  0.20209    0.02543   7.948 2.18e-15 ***
+## age_factor33  0.21000    0.02545   8.252  < 2e-16 ***
+## age_factor34  0.22855    0.02517   9.081  < 2e-16 ***
+## female       -0.17733    0.01163 -15.245  < 2e-16 ***
+## bachelor      0.46177    0.01149  40.184  < 2e-16 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 0.4775 on 7086 degrees of freedom
+## Multiple R-squared:  0.2092, Adjusted R-squared:  0.208 
+## F-statistic: 170.4 on 11 and 7086 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{model\_E2\_4 }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(}\FunctionTok{log}\NormalTok{(ahe) }\SpecialCharTok{\textasciitilde{}}\NormalTok{ age }\SpecialCharTok{+}\NormalTok{ female }\SpecialCharTok{+}\NormalTok{ bachelor, }\AttributeTok{data =}\NormalTok{ cps2015)}
+\FunctionTok{summary}\NormalTok{(model\_E2\_4)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = log(ahe) ~ age + female + bachelor, data = cps2015)
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -2.5980 -0.2878  0.0078  0.3008  2.0631 
+## 
+## Coefficients:
+##              Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)  2.027359   0.059245   34.22   <2e-16 ***
+## age          0.024191   0.001971   12.27   <2e-16 ***
+## female      -0.177622   0.011629  -15.27   <2e-16 ***
+## bachelor     0.461503   0.011477   40.21   <2e-16 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 0.4774 on 7094 degrees of freedom
+## Multiple R-squared:  0.2084, Adjusted R-squared:  0.208 
+## F-statistic: 622.4 on 3 and 7094 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\textbf{Solution:}In the first regression (age = categorical variable),
+the age\_factor26 coefficient represents, when multiplied by 100, the
+additional percentage change in AHE for people who are 26 compared to
+people who are 25, holding all other variables in the model constant.
+This means that individuals who are 26 earn, on average, 5.99\% (AHE)
+more than those who are 25. In the second regression (age = continuous
+variable), the coefficient represents, when multiplied by 100, the
+additional percentage change in AHE associated with an increase of one
+in the individual's age, holding all other variables in the model
+constant. This means that individuals who are 26 earn, on average,
+2.42\% (AHE) more than those who are 25.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  If Age increases from 33 to 34, how are earnings expected to change?
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{age\_factor33\_coefE2\_3 }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(model\_E2\_3)}\SpecialCharTok{$}\NormalTok{coefficients[}\StringTok{"age\_factor33"}\NormalTok{, }\StringTok{"Estimate"}\NormalTok{]}
+\NormalTok{age\_factor34\_coefE2\_3 }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(model\_E2\_3)}\SpecialCharTok{$}\NormalTok{coefficients[}\StringTok{"age\_factor34"}\NormalTok{, }\StringTok{"Estimate"}\NormalTok{]}
+\NormalTok{age\_coefE2\_4 }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(model\_E2\_4)}\SpecialCharTok{$}\NormalTok{coefficients[}\StringTok{"age"}\NormalTok{, }\StringTok{"Estimate"}\NormalTok{]}
+\FunctionTok{c}\NormalTok{(}\StringTok{"Estimated percentage change in earnings for an in increase in age from 33 to 34 (model 1):"} \OtherTok{=}
+    \DecValTok{100}\SpecialCharTok{*}\NormalTok{(age\_factor34\_coefE2\_3 }\SpecialCharTok{{-}}\NormalTok{ age\_factor33\_coefE2\_3),}
+  \StringTok{"Estimated percentage change in earnings for an in increase in age from 33 to 34 (model 2):"} \OtherTok{=} \DecValTok{100}\SpecialCharTok{*}\NormalTok{age\_coefE2\_4)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Estimated percentage change in earnings for an in increase in age from 33 to 34 (model 1): 
+##                                                                                   1.855315 
+## Estimated percentage change in earnings for an in increase in age from 33 to 34 (model 2): 
+##                                                                                   2.419116
+\end{verbatim}
+
+\textbf{Solution:}In the first regression where age is treated as
+categorical, the coefficients for age\_factor33 and age\_factor34
+represent, when multiplied by 100, the additional percentage change in
+AHE for people who are 33 and 34 (respectively), compared to people who
+are 25, holding all other variables in the model constant. Hence, using
+the difference between these two terms, we find that the estimated
+percentage change in earnings for an increase in age from 33 to 34 is
+1.86\%. For the second regression (age = continuous variable), the
+coefficient represents, when multiplied by 100, the additional
+percentage change in AHE associated with an increase of one in the
+individual's age, holding all other variables in the model constant.
+This means that individuals who are 34 earn, on average, 2.42\% (AHE)
+more than those who are 33.
+
+\subsection{Question 3}\label{question-3-1}
+
+\textbf{From now on, only use continuous age.}
+
+Run a regression of the logarithm of average hourly earnings, ln(AHE),
+on ln(Age), Female, and Bachelor.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\tightlist
+\item
+  If Age increases from 25 to 26, how are earnings expected to change?
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{model\_E2\_5 }\OtherTok{\textless{}{-}} \FunctionTok{lm}\NormalTok{(}\FunctionTok{log}\NormalTok{(ahe) }\SpecialCharTok{\textasciitilde{}} \FunctionTok{log}\NormalTok{(age) }\SpecialCharTok{+}\NormalTok{ female }\SpecialCharTok{+}\NormalTok{ bachelor, }\AttributeTok{data =}\NormalTok{ cps2015)}
+\FunctionTok{summary}\NormalTok{(model\_E2\_5)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = log(ahe) ~ log(age) + female + bachelor, data = cps2015)
+## 
+## Residuals:
+##      Min       1Q   Median       3Q      Max 
+## -2.59410 -0.28720  0.01002  0.30250  2.06247 
+## 
+## Coefficients:
+##             Estimate Std. Error t value Pr(>|t|)    
+## (Intercept)  0.32325    0.19608   1.649   0.0993 .  
+## log(age)     0.71537    0.05784  12.368   <2e-16 ***
+## female      -0.17753    0.01163 -15.268   <2e-16 ***
+## bachelor     0.46152    0.01147  40.220   <2e-16 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 0.4774 on 7094 degrees of freedom
+## Multiple R-squared:  0.2086, Adjusted R-squared:  0.2083 
+## F-statistic: 623.4 on 3 and 7094 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{ln\_age\_coefE2\_5 }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(model\_E2\_5)}\SpecialCharTok{$}\NormalTok{coefficients[}\StringTok{"log(age)"}\NormalTok{, }\StringTok{"Estimate"}\NormalTok{]}
+\NormalTok{percentage\_change1 }\OtherTok{\textless{}{-}}\NormalTok{ (}\DecValTok{26}\SpecialCharTok{/}\DecValTok{25} \SpecialCharTok{{-}}\DecValTok{1}\NormalTok{)}\SpecialCharTok{*}\DecValTok{100}
+\FunctionTok{c}\NormalTok{(}\StringTok{"Percentage change in age between 25 and 26:"} \OtherTok{=}\NormalTok{ percentage\_change1,}
+  \StringTok{"Percentage change in AHE:"} \OtherTok{=}\NormalTok{ ln\_age\_coefE2\_5}\SpecialCharTok{*}\NormalTok{percentage\_change1)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Percentage change in age between 25 and 26: 
+##                                      4.0000 
+##                   Percentage change in AHE: 
+##                                      2.8615
+\end{verbatim}
+
+\textbf{Solution:}In this regression the coefficient log(age) represents
+the percentage change in AHE for an increase in age of 1\%, holding all
+other variables constant. Thus, an increase in age from 25 to 26 (4\%)
+leads to an increase in AHE of 2.86\% .
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  If Age increases from 33 to 34, how are earnings expected to change?
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{percentage\_change2 }\OtherTok{\textless{}{-}}\NormalTok{ (}\DecValTok{34}\SpecialCharTok{/}\DecValTok{33} \SpecialCharTok{{-}}\DecValTok{1}\NormalTok{)}\SpecialCharTok{*}\DecValTok{100}
+\FunctionTok{c}\NormalTok{(}\StringTok{"Percentage change in age between 25 and 26:"} \OtherTok{=}\NormalTok{ percentage\_change2,}
+  \StringTok{"Percentage change in AHE:"} \OtherTok{=}\NormalTok{ ln\_age\_coefE2\_5}\SpecialCharTok{*}\NormalTok{percentage\_change2)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Percentage change in age between 25 and 26: 
+##                                    3.030303 
+##                   Percentage change in AHE: 
+##                                    2.167803
+\end{verbatim}
+
+\textbf{Solution:}In this regression the coefficient log(age) represents
+the percentage change in AHE for an increase in age of 1\%, holding all
+other variables constant. Thus, an increase in age from 33 to 34
+(3.03\%) leads to an increase in AHE of 2.17\% .
+
+\subsection{Question 4}\label{question-4-1}
+
+Run a regression of the logarithm of average hourly earnings, ln(AHE),
+on Age, \(Age^2\), Female, and Bachelor.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  If Age increases from 25 to 26, how are earnings expected to change?
+\item
+  If Age increases from 33 to 34, how are earnings expected to change?
+\end{enumerate}
+
+\subsection{Question 5}\label{question-5-1}
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  Explain the pros and cons of the regression in 2.3 to the regressions
+  in 2.2?
+\item
+  Explain the pros and cons of the regression in 2.4 to the regression
+  in 2.2?
+\end{enumerate}
+
+\subsection{Question 6}\label{question-6}
+
+Run a regression of ln(AHE) on Age, \(Age^2\), Female, Bachelor, and the
+interaction term Female \(\times\) Bachelor.
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\item
+  What does the coefficient on the interaction term measure?
+\item
+  Use the regression to predict the value of ln(AHE) for the following:
+\end{enumerate}
+
+\begin{itemize}
+\item
+  Alexis, a 30-year-old female with a bachelor's degree.
+\item
+  Jane, a 30-year-old female with a high school diploma.
+\item
+  Bob, a 30-year-old male with a bachelor's degree.
+\item
+  Jim, a 30-year-old male with a high school diploma.
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\alph{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  What is the predicted difference in earnings between Alexis and Jane,
+  and between Bob and Jim?
+\end{enumerate}
+
+\subsection{Question 7}\label{question-7}
+
+Is the effect of Age on earnings different for men than for women?
+Specify and estimate a regression that you can use to answer this
+question.
+
+\subsection{Question 8}\label{question-8}
+
+Is the effect of Age on earnings different for high school graduates
+than for college graduates? Specify and estimate a regression that you
+can use to answer this question.
+
+\end{document}

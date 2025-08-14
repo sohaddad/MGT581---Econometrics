@@ -1,0 +1,799 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={MGT581 Introduction to Econometrics - Problem Set 2},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{MGT581 Introduction to Econometrics - Problem Set 2}
+\author{}
+\date{\vspace{-2.5em}Monday, October 28}
+
+\begin{document}
+\maketitle
+
+\section{General information}\label{general-information}
+
+\begin{itemize}
+\tightlist
+\item
+  This is the second of the three graded problem sets we will have this
+  semester.
+\item
+  It is due on at \textbf{midnight (12 pm) on Monday, November 11}
+\item
+  Please submit both:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    The .Rmd file with your code and answers.
+  \item
+    The PDF file generated by knitting the .Rmd file.
+  \end{itemize}
+\item
+  If the file fails to Knit:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Remove install.package(``\ldots{}'') comands from your code
+    (preferrably use the lib function provided in the template).
+  \item
+    Knit to HTML and then convert the HTML file to PDF.
+  \end{itemize}
+\end{itemize}
+
+\section{Exercise 1: College Distance (6
+points)}\label{exercise-1-college-distance-6-points}
+
+In this exercise, you will work with the CollegeDistance dataset. These
+data are taken from the HighSchool and Beyond survey conducted by the
+U.S. Department of Education in 1980, with a follow-up in 1986. The
+survey included students from approximately 1100 high schools.
+
+\textbf{Note: In the United States, ``College'' is typically used to
+refer to a standard undergraduate program. In this context, a
+``four-year college'' is a college that offers a standard undergraduate
+program that typically takes four years to complete.}
+
+The dataset contains the following variables:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{ed}: Years of education completed.
+\item
+  \texttt{female}: Dummy variable, 1 if female, 0 if male.
+\item
+  \texttt{black}: Dummy variable, 1 if Black, 0 otherwise.
+\item
+  \texttt{Hispanic}: Dummy variable, 1 if Hispanic, 0 otherwise.
+\item
+  \texttt{bytest}: Base year composite test score.
+\item
+  \texttt{dadcoll}: Dummy variable, 1 if father is a college graduate, 0
+  otherwise.
+\item
+  \texttt{momcoll}: Dummy variable, 1 if mother is a college graduate, 0
+  otherwise.
+\item
+  \texttt{incomehi}: Dummy variable, 1 if family income is above
+  \$25,000, 0 otherwise.
+\item
+  \texttt{ownhome}: Dummy variable, 1 if family owns a home, 0
+  otherwise.
+\item
+  \texttt{urban}: Dummy variable, 1 if high school is in an urban area,
+  0 otherwise.
+\item
+  \texttt{cue80}: County unemployment rate in 1980.
+\item
+  \texttt{stwmfg80}: State hourly wage in manufacturing in 1980.
+\item
+  \texttt{dist}: Distance from nearest 4-year college, measured in tens
+  of miles.
+\item
+  \texttt{tuition}: Average state 4-year college tuition in thousands of
+  dollars.
+\end{itemize}
+
+Load and inspect the data
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Load the data here}
+\NormalTok{college\_distance }\OtherTok{\textless{}{-}} \FunctionTok{as.data.table}\NormalTok{(}\FunctionTok{read\_xls}\NormalTok{(}\StringTok{"CollegeDistance.xls"}\NormalTok{))}
+\FunctionTok{summary}\NormalTok{(college\_distance)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##      female           black           hispanic          bytest     
+##  Min.   :0.0000   Min.   :0.0000   Min.   :0.0000   Min.   :28.95  
+##  1st Qu.:0.0000   1st Qu.:0.0000   1st Qu.:0.0000   1st Qu.:43.87  
+##  Median :1.0000   Median :0.0000   Median :0.0000   Median :51.39  
+##  Mean   :0.5453   Mean   :0.1926   Mean   :0.1499   Mean   :51.00  
+##  3rd Qu.:1.0000   3rd Qu.:0.0000   3rd Qu.:0.0000   3rd Qu.:57.97  
+##  Max.   :1.0000   Max.   :1.0000   Max.   :1.0000   Max.   :71.36  
+##     dadcoll          momcoll          ownhome           urban       
+##  Min.   :0.0000   Min.   :0.0000   Min.   :0.0000   Min.   :0.0000  
+##  1st Qu.:0.0000   1st Qu.:0.0000   1st Qu.:1.0000   1st Qu.:0.0000  
+##  Median :0.0000   Median :0.0000   Median :1.0000   Median :0.0000  
+##  Mean   :0.2021   Mean   :0.1394   Mean   :0.8193   Mean   :0.2439  
+##  3rd Qu.:0.0000   3rd Qu.:0.0000   3rd Qu.:1.0000   3rd Qu.:0.0000  
+##  Max.   :1.0000   Max.   :1.0000   Max.   :1.0000   Max.   :1.0000  
+##      cue80           stwmfg80           dist           tuition      
+##  Min.   : 1.400   Min.   : 6.590   Min.   : 0.000   Min.   :0.4342  
+##  1st Qu.: 5.600   1st Qu.: 8.260   1st Qu.: 0.400   1st Qu.:0.6732  
+##  Median : 7.200   Median : 9.920   Median : 1.000   Median :0.9030  
+##  Mean   : 7.655   Mean   : 9.556   Mean   : 1.725   Mean   :0.9131  
+##  3rd Qu.: 9.100   3rd Qu.:10.280   3rd Qu.: 2.500   3rd Qu.:1.1524  
+##  Max.   :24.900   Max.   :12.150   Max.   :16.000   Max.   :1.4042  
+##        ed           incomehi     
+##  Min.   :12.00   Min.   :0.0000  
+##  1st Qu.:12.00   1st Qu.:0.0000  
+##  Median :13.00   Median :0.0000  
+##  Mean   :13.83   Mean   :0.2864  
+##  3rd Qu.:16.00   3rd Qu.:1.0000  
+##  Max.   :18.00   Max.   :1.0000
+\end{verbatim}
+
+\emph{Unless otherwise stated, use the 5\% significance level throughout
+this exercise and run regressions with the lm\_robust function from the
+estimatr package. Use HC2 standard errors for all statistical tests.}
+
+\textbf{a.} Run a regression of of years of completed education
+(\texttt{ed}) on the distance to the nearest four-year college
+(\texttt{dist}). Discuss how you expect the coefficient on \texttt{dist}
+to be signed, and why.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{model\_1a }\OtherTok{\textless{}{-}} \FunctionTok{lm\_robust}\NormalTok{(ed }\SpecialCharTok{\textasciitilde{}}\NormalTok{ dist, }\AttributeTok{data =}\NormalTok{ college\_distance)}
+\FunctionTok{summary}\NormalTok{(model\_1a)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm_robust(formula = ed ~ dist, data = college_distance)
+## 
+## Standard error type:  HC2 
+## 
+## Coefficients:
+##             Estimate Std. Error t value  Pr(>|t|) CI Lower CI Upper   DF
+## (Intercept) 13.95586    0.03783 368.952 0.000e+00 13.88170 14.03002 3794
+## dist        -0.07337    0.01346  -5.451 5.324e-08 -0.09976 -0.04698 3794
+## 
+## Multiple R-squared:  0.00745 ,   Adjusted R-squared:  0.007188 
+## F-statistic: 29.71 on 1 and 3794 DF,  p-value: 5.324e-08
+\end{verbatim}
+
+\textbf{Solution:} We expect the coefficient on \texttt{dist} to be
+negative since an individual living far away from a college would be
+less willing to travel to said college, especially if the transport
+costs are high.
+
+\textbf{b.} Interpret the (slope) coefficient on \texttt{dist} (Hint:
+double check the units of measurement of the dependent and independent
+variables). What are the associated p-value and t-statistic? State the
+null hypothesis \texttt{H0} and the alternative hypothesis \texttt{H1}
+that correspond to the regression output you observe. What do you
+conclude on the significance of \texttt{dist}?
+
+\textbf{Solution:} The model gives us a coefficient of -0.07. This means
+that for an increase of 10 miles in an individual's distance from the
+nearest 4-year college, we are expected to see a decrease of 0.07 in
+their completed years of education. The associated t-statistic is -5.45
+with a p-value of 5.324e-08. The null hypothesis \texttt{H0} states that
+the distance from nearest 4-year college (\texttt{dist}) has no effect
+(\(\beta = 0\)) on the years of education completed (\texttt{ed}). The
+alternative \texttt{H1} states that it has some effect:
+\(\beta \neq 0\). Since our p-value \textless{} 0.05, we reject
+\texttt{H0} at 5\% in favor of \texttt{H1}. This suggests that the
+distance from the nearest 4-year college does have a statistically
+significant effect on the years of education completed.
+
+\textbf{c.} Interpret the intercept. Is it significant?
+
+\textbf{Solution:} The model gives us an intercept of 13.95586 meaning
+that individuals with a distance of 0 to the nearest 4-year college
+complete on average 14 years of education. The associated t-statistic is
+368.952 with a p-value of 0. This means that this result is very
+significant at a statistical level. This high result can be linked to
+the presence of dorms for the students.
+
+\textbf{d.} Can you interpret the coefficient on \texttt{dist} causally?
+If yes, why? If no, which biases are you concerned about?
+
+\textbf{Solution:} No, the coefficient on \texttt{dist} cannot be
+interpreted causally. Firstly, this model might suffer from omitted
+variable bias. Indeed, there might be other factors we aren't
+considering, like a person's socio-economic status or their motivation
+to succeed, which could affect both how far they live from a college and
+how much education they complete. Moreover, we fail to account for
+selection bias: individuals who live closer to 4-year colleges may
+differ systematically from those who live farther away in ways that are
+not captured by the model. For example, if more motivated students are
+more likely to attend nearby colleges, this selection could distort the
+observed relationship.
+
+\textbf{e.} Add \texttt{incomehi} to the regression in question a) and
+interpret the coefficient. Compute a 99\% confidence interval for the
+coefficient. Based on this confidence interval, can you reject the null
+hypothesis that the coefficient is equal to 0?
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{model\_1e }\OtherTok{\textless{}{-}} \FunctionTok{lm\_robust}\NormalTok{(ed }\SpecialCharTok{\textasciitilde{}}\NormalTok{ dist }\SpecialCharTok{+}\NormalTok{ incomehi, }\AttributeTok{data =}\NormalTok{ college\_distance)}
+\FunctionTok{summary}\NormalTok{(model\_1e)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm_robust(formula = ed ~ dist + incomehi, data = college_distance)
+## 
+## Standard error type:  HC2 
+## 
+## Coefficients:
+##             Estimate Std. Error t value  Pr(>|t|) CI Lower CI Upper   DF
+## (Intercept) 13.68735    0.04208 325.267 0.000e+00  13.6049 13.76986 3793
+## dist        -0.05821    0.01330  -4.376 1.243e-05  -0.0843 -0.03213 3793
+## incomehi     0.84635    0.06506  13.008 7.059e-38   0.7188  0.97391 3793
+## 
+## Multiple R-squared:  0.05163 ,   Adjusted R-squared:  0.05113 
+## F-statistic: 101.9 on 2 and 3793 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{confint}\NormalTok{(model\_1e, }\AttributeTok{level =} \FloatTok{0.99}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##                   0.5 %      99.5 %
+## (Intercept) 13.57890693 13.79579947
+## dist        -0.09249989 -0.02392819
+## incomehi     0.67866868  1.01402894
+\end{verbatim}
+
+\textbf{Solution:} We get a coefficient of 0.84635 for \texttt{incomehi}
+which suggests that if the family income is above \$25,000 we get an
+increase of 0.84635 in years of education completed. Moreover, we get a
+99\% confidence interval of {[}0.679, 1.014{]} for the coefficient.
+Since this interval does not include 0, we can reject the null
+hypothesis (\texttt{incomehi} has no effect on \texttt{ed}) at the 99\%
+confidence level. This indicates that there is a statistically
+significant positive relationship between income and years of education.
+
+\textbf{f.} Compare the coefficient on \texttt{dist} between models
+\textbf{a} and \textbf{e}. How did the point estimate change? Justify
+your answer in light of how you expect educational attainment, distance
+from a four-year college, and household income to be related. Based on
+your answer, what do you conclude on the adequacy of model \textbf{a}?
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{c}\NormalTok{(}\StringTok{"Coefficient on \textasciigrave{}dist\textasciigrave{} for model **a**:"} \OtherTok{=}
+   \FunctionTok{summary}\NormalTok{(model\_1a)}\SpecialCharTok{$}\NormalTok{coefficients[}\StringTok{"dist"}\NormalTok{, }\StringTok{"Estimate"}\NormalTok{],}
+  \StringTok{"Coefficient on \textasciigrave{}dist\textasciigrave{} for model **e**:"} \OtherTok{=}
+   \FunctionTok{summary}\NormalTok{(model\_1e)}\SpecialCharTok{$}\NormalTok{coefficients[}\StringTok{"dist"}\NormalTok{, }\StringTok{"Estimate"}\NormalTok{],}
+  \StringTok{"Change in the point estimate:"} \OtherTok{=}
+    \FunctionTok{summary}\NormalTok{(model\_1e)}\SpecialCharTok{$}\NormalTok{coefficients[}\StringTok{"dist"}\NormalTok{, }\StringTok{"Estimate"}\NormalTok{] }\SpecialCharTok{{-}} \FunctionTok{summary}\NormalTok{(model\_1a)}\SpecialCharTok{$}\NormalTok{coefficients[}\StringTok{"dist"}\NormalTok{, }\StringTok{"Estimate"}\NormalTok{]}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Coefficient on `dist` for model **a**: Coefficient on `dist` for model **e**: 
+##                            -0.07337271                            -0.05821404 
+##          Change in the point estimate: 
+##                             0.01515867
+\end{verbatim}
+
+\textbf{Solution:} The coefficient on \texttt{dist} increased from
+-0.073 in model \textbf{a} to -0 .058 in model \textbf{e}. This 0.015
+decrease in absolute value can be explained since when we add household
+income into the regression in model \textbf{e}, it likely captures some
+of the variability in educational attainment that was previously
+attributed solely to distance in model \textbf{a}. Indeed, a higher
+household income generally allows for greater access to educational
+resources, including potential relocation closer to colleges or the
+ability to afford transportation to those institutions. Hence, model
+\textbf{a} might be an oversimplification of the situation since it may
+overestimate the detrimental impact of distance by not accounting for
+other factors like income. Thus, model \textbf{a} does not adequately
+capture the complexity of the relationship between distance to the
+nearest 4-year college and years of education completed.
+
+\textbf{g.} Consider again the regression in \textbf{e} and add
+\texttt{momcoll} and \texttt{dadcoll} as explanatory variables. Test the
+hypothesis that parental college attendance has no effect on education
+at the 1\% significance level. What is the null hypothesis? What is the
+alternative hypothesis? What do you conclude?
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{model\_1g }\OtherTok{\textless{}{-}} \FunctionTok{lm\_robust}\NormalTok{(ed }\SpecialCharTok{\textasciitilde{}}\NormalTok{ dist }\SpecialCharTok{+}\NormalTok{ incomehi }\SpecialCharTok{+}\NormalTok{ momcoll }\SpecialCharTok{+}\NormalTok{ dadcoll, }\AttributeTok{data =}\NormalTok{ college\_distance)}
+\FunctionTok{summary}\NormalTok{(model\_1g)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm_robust(formula = ed ~ dist + incomehi + momcoll + dadcoll, 
+##     data = college_distance)
+## 
+## Standard error type:  HC2 
+## 
+## Coefficients:
+##             Estimate Std. Error t value  Pr(>|t|) CI Lower CI Upper   DF
+## (Intercept) 13.50360    0.04235 318.842 0.000e+00 13.42057 13.58664 3791
+## dist        -0.03863    0.01277  -3.024 2.507e-03 -0.06368 -0.01359 3791
+## incomehi     0.45476    0.06809   6.678 2.768e-11  0.32126  0.58827 3791
+## momcoll      0.59442    0.09105   6.529 7.515e-11  0.41591  0.77292 3791
+## dadcoll      0.88722    0.08283  10.711 2.153e-26  0.72482  1.04962 3791
+## 
+## Multiple R-squared:  0.1125 ,    Adjusted R-squared:  0.1116 
+## F-statistic: 129.4 on 4 and 3791 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{linearHypothesis}\NormalTok{(model\_1g, }\FunctionTok{c}\NormalTok{(}\StringTok{"momcoll=0"}\NormalTok{, }\StringTok{"dadcoll=0"}\NormalTok{), }\AttributeTok{test=}\FunctionTok{c}\NormalTok{(}\StringTok{"F"}\NormalTok{), }\AttributeTok{white.adjust =} \StringTok{"hc2"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Linear hypothesis test:
+## momcoll = 0
+## dadcoll = 0
+## 
+## Model 1: restricted model
+## Model 2: ed ~ dist + incomehi + momcoll + dadcoll
+## 
+##   Res.Df Df      F    Pr(>F)    
+## 1   3793                        
+## 2   3791  2 131.27 < 2.2e-16 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+\end{verbatim}
+
+\textbf{Solution:} The null hypothesis \texttt{H0} states that the
+coefficients for both \texttt{momcoll} and \texttt{dadcoll} are equal to
+zero, indicating that parental college attendance has no effect on the
+years of education completed. The alternative \texttt{H1} states that at
+least one of the coefficients for parental college attendance is not
+equal to zero, suggesting that parental college attendance has an effect
+on the years of education completed. The F-stat is 2131.27, yielding a
+p-value of approximately 0. Hence, we can reject the null hypothesis at
+the 1\% significance level, meaning that there is strong evidence to
+suggest that parental college attendance (both \texttt{momcoll} and
+\texttt{dadcoll}) has a statistically significant effect on the years of
+education completed. This indicates that including these variables in
+the regression model improves our understanding of the factors
+influencing educational outcomes.
+
+\textbf{h.} Consider again the regression in \textbf{g}. Test the
+hypothesis that the coefficient on \texttt{momcoll} and the coefficient
+on \texttt{dadcoll} are equal.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{linearHypothesis}\NormalTok{(model\_1g, }\FunctionTok{c}\NormalTok{(}\StringTok{"momcoll=dadcoll"}\NormalTok{), }\AttributeTok{test=}\FunctionTok{c}\NormalTok{(}\StringTok{"F"}\NormalTok{), }\AttributeTok{white.adjust =} \StringTok{"hc2"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Linear hypothesis test:
+## momcoll - dadcoll = 0
+## 
+## Model 1: restricted model
+## Model 2: ed ~ dist + incomehi + momcoll + dadcoll
+## 
+##   Res.Df Df     F  Pr(>F)  
+## 1   3792                   
+## 2   3791  1 3.989 0.04587 *
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+\end{verbatim}
+
+\textbf{Solution:} The F-stat is 3.989, yielding a p-value of 0.04587.
+We can reject the null hypothesis at the 5\% significance level. We
+conclude that the coefficients for \texttt{momcoll} and \texttt{dadcoll}
+are significantly different from each other. This implies that parental
+college attendance has different effects on the years of education
+completed for mothers and fathers.
+
+\textbf{i.} Add the interaction between \texttt{dadcoll} and
+\texttt{momcoll} to the regression in the previous question. Interpret
+the coefficient on the interaction term, and discuss whether its sign is
+consistent with your expectations.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{model\_1i }\OtherTok{\textless{}{-}} \FunctionTok{lm\_robust}\NormalTok{(ed }\SpecialCharTok{\textasciitilde{}}\NormalTok{ dist }\SpecialCharTok{+}\NormalTok{ incomehi }\SpecialCharTok{+}\NormalTok{ momcoll}\SpecialCharTok{*}\NormalTok{dadcoll, }\AttributeTok{data =}\NormalTok{ college\_distance)}
+\FunctionTok{summary}\NormalTok{(model\_1i)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm_robust(formula = ed ~ dist + incomehi + momcoll * dadcoll, 
+##     data = college_distance)
+## 
+## Standard error type:  HC2 
+## 
+## Coefficients:
+##                 Estimate Std. Error t value  Pr(>|t|) CI Lower CI Upper   DF
+## (Intercept)     13.49073    0.04270 315.921 0.000e+00 13.40700 13.57445 3790
+## dist            -0.03802    0.01275  -2.981 2.893e-03 -0.06303 -0.01301 3790
+## incomehi         0.44731    0.06802   6.577 5.470e-11  0.31396  0.58066 3790
+## momcoll          0.80940    0.13445   6.020 1.910e-09  0.54579  1.07300 3790
+## dadcoll          0.99155    0.09455  10.487 2.198e-25  0.80618  1.17692 3790
+## momcoll:dadcoll -0.41159    0.18068  -2.278 2.278e-02 -0.76582 -0.05736 3790
+## 
+## Multiple R-squared:  0.1137 ,    Adjusted R-squared:  0.1126 
+## F-statistic: 103.6 on 5 and 3790 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\textbf{Solution:} The interaction coefficient between \texttt{dadcoll}
+and \texttt{momcoll} is -0.41159 meaning that if both parents attended
+college there is an expected decrease in years of education completed of
+-0.41. Typically, one might assume that if both parents attended
+college, their combined influence would be positive and cumulative,
+enhancing the child's educational attainment. However, the negative
+interaction term suggests that having both parents who attended college
+may not result in an additive.
+
+\textbf{j.} Test the hypothesis that a mother's college attendance does
+NOT help to explain the child's education. (Hint: think carefully of
+what this statement means in the context of this particular regression).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{linearHypothesis}\NormalTok{(model\_1i, }\FunctionTok{c}\NormalTok{(}\StringTok{"momcoll=0"}\NormalTok{), }\AttributeTok{test=}\FunctionTok{c}\NormalTok{(}\StringTok{"F"}\NormalTok{), }\AttributeTok{white.adjust =} \StringTok{"hc2"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Linear hypothesis test:
+## momcoll = 0
+## 
+## Model 1: restricted model
+## Model 2: ed ~ dist + incomehi + momcoll * dadcoll
+## 
+##   Res.Df Df     F   Pr(>F)    
+## 1   3791                      
+## 2   3790  1 36.24 1.91e-09 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+\end{verbatim}
+
+\textbf{Solution:} The null hypothesis \texttt{H0} states that the
+coefficient for \texttt{momcoll} and is equal to zero, indicating that a
+mother's college attendance does NOT help to explain the child's
+education. The alternative \texttt{H1} states that the coefficient for
+\texttt{momcoll} is not equal to zero, suggesting that a mother's
+college attendance has an effect on the years of education completed.
+The F-stat is 36.24, yielding a p-value of 0.04587. We can reject the
+null hypothesis at the 5\% significance level. Thus, a mother's college
+attendance has an effect on the years of education completed.
+
+\textbf{k.} Add \texttt{tuition} to model \textbf{i}. Notice that the
+regression \(R^2\) increases. A colleague tells you that, based on this
+observation, you can conclude that the coefficient on tuition must be
+statistically different from 0. Do you agree? Why?
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{model\_1k }\OtherTok{\textless{}{-}} \FunctionTok{lm\_robust}\NormalTok{(ed }\SpecialCharTok{\textasciitilde{}}\NormalTok{ dist }\SpecialCharTok{+}\NormalTok{ incomehi }\SpecialCharTok{+}\NormalTok{ momcoll}\SpecialCharTok{*}\NormalTok{dadcoll }\SpecialCharTok{+}\NormalTok{ tuition, }\AttributeTok{data =}\NormalTok{ college\_distance)}
+\FunctionTok{summary}\NormalTok{(model\_1k)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm_robust(formula = ed ~ dist + incomehi + momcoll * dadcoll + 
+##     tuition, data = college_distance)
+## 
+## Standard error type:  HC2 
+## 
+## Coefficients:
+##                 Estimate Std. Error t value  Pr(>|t|) CI Lower  CI Upper   DF
+## (Intercept)     13.37939    0.10159 131.694 0.000e+00 13.18020 13.578571 3789
+## dist            -0.03514    0.01301  -2.701 6.950e-03 -0.06065 -0.009629 3789
+## incomehi         0.44117    0.06838   6.452 1.244e-10  0.30711  0.575226 3789
+## momcoll          0.81029    0.13481   6.011 2.021e-09  0.54599  1.074589 3789
+## dadcoll          0.98975    0.09441  10.483 2.287e-25  0.80464  1.174850 3789
+## tuition          0.11876    0.09916   1.198 2.311e-01 -0.07566  0.313170 3789
+## momcoll:dadcoll -0.41241    0.18089  -2.280 2.267e-02 -0.76706 -0.057762 3789
+## 
+## Multiple R-squared:  0.1141 ,    Adjusted R-squared:  0.1127 
+## F-statistic:  86.9 on 6 and 3789 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{c}\NormalTok{(}\StringTok{"R2 in model **i**:"} \OtherTok{=} \FunctionTok{summary}\NormalTok{(model\_1i)}\SpecialCharTok{$}\NormalTok{r.squared,}
+  \StringTok{"R2 in model **k**:"} \OtherTok{=} \FunctionTok{summary}\NormalTok{(model\_1k)}\SpecialCharTok{$}\NormalTok{r.squared,}
+  \StringTok{"R2 difference:"} \OtherTok{=} \FunctionTok{summary}\NormalTok{(model\_1k)}\SpecialCharTok{$}\NormalTok{r.squared }\SpecialCharTok{{-}} \FunctionTok{summary}\NormalTok{(model\_1i)}\SpecialCharTok{$}\NormalTok{r.squared,}
+  \StringTok{"Adjusted R2 in model **i**:"} \OtherTok{=} \FunctionTok{summary}\NormalTok{(model\_1i)}\SpecialCharTok{$}\NormalTok{adj.r.squared,}
+  \StringTok{"Adjusted R2 in model **k**:"} \OtherTok{=} \FunctionTok{summary}\NormalTok{(model\_1k)}\SpecialCharTok{$}\NormalTok{adj.r.squared,}
+  \StringTok{"Adjusted R2 difference:"} \OtherTok{=} \FunctionTok{summary}\NormalTok{(model\_1k)}\SpecialCharTok{$}\NormalTok{adj.r.squared }\SpecialCharTok{{-}} \FunctionTok{summary}\NormalTok{(model\_1i)}\SpecialCharTok{$}\NormalTok{adj.r.squared}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##          R2 in model **i**:          R2 in model **k**: 
+##                1.137465e-01                1.140756e-01 
+##              R2 difference: Adjusted R2 in model **i**: 
+##                3.290780e-04                1.125773e-01 
+## Adjusted R2 in model **k**:     Adjusted R2 difference: 
+##                1.126727e-01                9.538886e-05
+\end{verbatim}
+
+\textbf{Solution:} First, we can see that the increase in \(R^2\)
+(3.290780e-04) and \(\bar{R^2}\) (9.538886e-05) is not very significant.
+Furthermore, let the null hypothesis state that the coefficient for
+\texttt{tuition} is equal to zero, meaning that \texttt{tuition} has no
+effect on the years of education completed. The alternative \texttt{H1}
+states that the coefficient for \texttt{tuition} is not equal to zero,
+suggesting that the amount of tuition has an effect on the years of
+education completed. \texttt{tuition} has a t-value of 1.198 and a
+p-value of 0.2311. Hence, we cannot reject the null hypothesis at the
+5\% significance level, meaning that not only is the coefficient of
+\texttt{tuition} not statistically significant (not statistically
+different from 0), our colleague's assumption is wrong.
+
+\section{Exercise 2: Loan Application data (6
+points)}\label{exercise-2-loan-application-data-6-points}
+
+In this exercise, you will work with a dataset on mortgage loan
+applications.
+
+\textbf{Note: The purpose of a mortgage loan is to finance the purchase
+of a home or other real estate property. Lenders set the interest rate
+on a loan based on its perceived riskiness. If the loan is perceived as
+risky, the lender will charge a higher interest rate to ``compensate''
+for potential losses in case the borrower defaults.}
+
+The dataset contains the following variables:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{action}: Type of action taken by the lender on the
+  application. 1 if approved, 2 if denied, 3 if pending or withdrawn.
+\item
+  \texttt{loan\_amount}: Loan amount requested by the applicant in
+  thousands of \$.
+\item
+  \texttt{income}: Applicant's income in thousands of \$.
+\item
+  \texttt{units}: Number of units in the property.
+\item
+  \texttt{hispan}: Dummy variable, 1 if applicant is Hispanic, 0
+  otherwise.
+\item
+  \texttt{black}: Dummy variable, 1 if applicant is Black, 0 otherwise.
+\item
+  \texttt{male}: Dummy variable, 1 if applicant is male, 0 otherwise.
+\item
+  \texttt{married}: Dummy variable, 1 if applicant is married, 0
+  otherwise.
+\end{itemize}
+
+Load and inspect the data.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Load the data here}
+\end{Highlighting}
+\end{Shaded}
+
+\emph{Unless otherwise stated, use the 5\% significance level throughout
+this exercise and run regressions with the lm\_robust function from the
+estimatr package.}
+
+\emph{For questions from \textbf{a} through \textbf{f}, use should use
+the lm() function (non lm\_robust) and standard errors computed under
+the assumption of homoskedasticity }
+
+\textbf{a.} Note that action is in integer format. What implicit
+assumption should hold for a regression of \texttt{loan\_amount} on the
+integer action to be meaningful? Do you think this assumption is likely
+to hold in this case? How would you proceed, if you wanted to estimate
+the effect of action on \texttt{loan\_amount}?
+
+\emph{Keep only the observations where action is equal to 1 (i.e.~the
+loan was approved) for the rest of the exercise.}
+
+\textbf{b.} Produce a table with summary statistics for the dataset
+(excluding \texttt{action}). You should report the number of
+observations, the mean, the standard deviation, the minimum, the 25th
+percentile, the median, the 75th percentile, and the maximum for each
+variable. Format output with two decimal places. Comment on any relevant
+patterns you observe.
+
+\textbf{c.} Plot a histogram of \texttt{loan\_amount}. What do you
+observe? What does the histogram suggest on the functional form a
+potential regression trying to explain loan\_amount?
+
+\textbf{d.} Run a regression of \texttt{loan\_amount} on income and
+interpret the slope coefficient. What is the associated p-value? What is
+the t-statistic? What are the null and alternative hypotheses that
+correspond to the regression output you observe? Can you reject the null
+hypothesis at the 5\% level?
+
+\textbf{e.} Plot a scatterplot of the residuals of the regression in
+\textbf{d} against \texttt{income} together with a regression line
+(i.e.~the regression of the model \textbf{e}). Do you find evidence
+supporting homoskedasticity or heteroskedasticity? Discuss.
+
+\textbf{f.} Consider again the scatterplot in \textbf{e}. A colleague
+tells you that, since the slope of the regression line is zero, you do
+not have to worry about potential heteroskedasticity in the regression.
+Do you agree? Why or why not?
+
+\emph{You decide that, to be on the safe side, you should run all the
+regressions in the remainder of the exercise using the lm\_robust
+function and perform statistical tests with the HC2 standard errors.}
+
+\textbf{g.} Run the regression in \textbf{d} again, this time using
+\texttt{lm\_robust}. Your colleague points out that the coefficient on
+\texttt{income} did not change, and the \(R^2\) is also the same as in
+\textbf{e}. Based on these observations, your colleague concludes that
+the heteroskedasticity was indeed not a problem. Do you agree? Why or
+why not?
+
+\textbf{h.} Create a new variable, \texttt{ln\_loan\_amount}, which is
+the natural logarithm of \texttt{loan\_amount}. Plot a histogram of
+\texttt{ln\_loan\_amount}. What do you observe now? Compare with the
+histogram of \texttt{loan\_amount}.
+
+\textbf{i.} Add the natural log of \texttt{income} to the data. Call
+this new variable \texttt{ln\_income}. Run a regression of
+\texttt{ln\_amount} on on \texttt{ln\_income}, \texttt{units},
+\texttt{black}, \texttt{hispan}, \texttt{male}, and \texttt{married}.
+Interpret the coefficient on \texttt{ln\_income}. What is the associated
+p-value? What is the t-statistic? What are the null and alternative
+hypotheses that correspond to the regression output you observe? Can you
+reject the null hypothesis at the 5\% level?
+
+\textbf{j.} Predict the \texttt{loan\_amount} for a \texttt{black},
+non-\texttt{hispan}ic, \texttt{married} and \texttt{male} applicant. The
+applicant has an \texttt{income} of \$100,000. The property comprises of
+1 unit. (double check the units of measurement of the variables).
+
+\textbf{k.} Test the null hypothesis that the coefficient on
+\texttt{male} is the same as the coefficient on \texttt{married} using
+an F-test. State the null and alternative hypotheses. What are the
+F-statistic and the associated p-value? What do you conclude?
+
+\textbf{l.} How could test the linear restriction in point \textbf{k}
+using a t-test, rather than an F-test? Implement the test and verify
+that the p-value is the same. (Hint: you will need to run a slightly
+modified regression, reparametrizing the model, to accomplish this.
+Think of how you can algebraically manipulate the null hypothesis you
+wrote at the previous point to make it testable using a t-test.)
+
+\textbf{m.} Include a discussion of the following threats to inference:
+(i) possible omitted variable bias, (ii) errors-in-variables, (iii)
+misspecification of the functional form, (iv) simultaneous causality,
+and (v) inconsistency of the OLS standard errors. For each threat,
+explain if it is a concern in this context and how you could address it.
+
+\end{document}
